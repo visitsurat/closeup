@@ -2,10 +2,21 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <!-- [สำคัญที่สุด] บรรทัดนี้คือเวทมนตร์ที่จะสั่ง Chrome ให้ขยายจอ 100% -->
+    <!-- [สำคัญที่สุด] บรรทัดนี้คือเวทมนตร์ที่จะสั่ง Chrome/LINE ให้ขยายจอ 100% -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>ระบบจองเยี่ยมใกล้ชิด-เยี่ยมใน-สิงหาคม 2569-เรือนจำกลางสุราษฎร์ธานี</title>
+    <title>ระบบจองเยี่ยมวีดีโอคอล (LINE) - เรือนจำกลางสุราษฎร์ธานี</title>
+    
+    <!-- โหลดฟอนต์ Sarabun เพื่อความสวยงามมาตรฐาน -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        /* โทนสี LINE Style */
+        :root { 
+            --line-primary: #00B900; 
+            --line-bg: #F5F9F5; 
+            --line-dark: #002240; 
+        }
+
         /* ล้างค่าขอบจอทั้งหมดให้เหลือ 0 */
         html, body {
             margin: 0;
@@ -13,7 +24,8 @@
             width: 100%;
             height: 100%;
             overflow: hidden; /* ซ่อนแถบเลื่อนของหน้าเว็บหลัก */
-            background-color: #ECF7FB; /* สีพื้นหลังกลืนกับเว็บจริง */
+            background-color: var(--line-bg); /* สีพื้นหลังกลืนกับเว็บจริง */
+            font-family: 'Sarabun', sans-serif;
         }
         
         /* สั่งให้ iframe ขยายเต็ม 100% ของจอมือถือเป๊ะๆ */
@@ -31,7 +43,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #ECF7FB;
+            background-color: var(--line-bg);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -39,24 +51,36 @@
             z-index: 9999;
             transition: opacity 0.5s ease;
         }
+
+        /* ดีไซน์ตัวหมุนสีเขียว LINE */
         .spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid #e0f3ff;
-            border-top: 5px solid #2CC3F1;
+            width: 55px;
+            height: 55px;
+            border: 5px solid #e8f5e9;
+            border-top: 5px solid var(--line-primary);
             border-radius: 50%;
             animation: spin 1s linear infinite;
             margin-bottom: 20px;
         }
+        
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        .loading-title {
+            color: var(--line-primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
         .loading-text {
-            font-family: sans-serif;
-            color: #002240;
-            font-weight: bold;
-            font-size: 1.2rem;
+            color: #6c757d;
+            font-weight: 400;
+            font-size: 0.95rem;
+            text-align: center;
+            line-height: 1.5;
         }
     </style>
 </head>
@@ -65,13 +89,14 @@
     <!-- ฉากโหลด (จะหายไปเมื่อเว็บตัวจริงโหลดเสร็จ) -->
     <div id="loader-overlay">
         <div class="spinner"></div>
-        <div class="loading-text">กำลังโหลดระบบจองเยี่ยม...</div>
+        <div class="loading-title">ระบบจองเยี่ยมวีดีโอคอล (LINE)</div>
+        <div class="loading-text">กำลังโหลดระบบจองเยี่ยมวีดีโอคอล (LINE)<br>กรุณารอสักครู่...</div>
     </div>
 
     <!-- ฝังลิงก์ Google Apps Script ไว้ข้างในนี้ -->
     <iframe 
         id="appFrame"
-        src="https://script.google.com/macros/s/AKfycbz_aLfWOrtBX5T1zPTkzDkPMW305ZJ54Gs9PNy9N_Vc4qZj6eVq2pFLG0Ws2Nf_xRNQ/exec" 
+        src="https://script.google.com/macros/s/AKfycbz70JgDQgzXJI54ySzaGnUNGHlZKnwfI5WYiDL5neKCp6L_mQqZyXMOpdxE5ybip9dL/exec" 
         allow="camera; microphone"
         onload="hideLoader()">
     </iframe>
